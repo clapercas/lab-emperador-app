@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación de Pago</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            max-width: 150px;
+            margin-bottom: 15px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .payment-details {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .amount {
+            font-weight: bold;
+            font-size: 24px;
+            color: #27ae60;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .success-icon {
+            text-align: center;
+            font-size: 48px;
+            color: #27ae60;
+            margin: 20px 0;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img class="logo" src="https://via.placeholder.com/150x50" alt="Emperador Logo">
+        <h1>¡Pago Confirmado!</h1>
+    </div>
+
+    <p>Hola <span th:text="${paymentConfirmation.customerFirstname + ' ' + paymentConfirmation.customerLastname}">Cliente</span>,</p>
+    
+    <p>Hemos recibido tu pago correctamente. Gracias por tu compra.</p>
+    
+    <div class="success-icon">✓</div>
+    
+    <div class="amount">
+        <span th:text="${'$' + #numbers.formatDecimal(paymentConfirmation.amount, 1, 2)}">$100.00</span>
+    </div>
+    
+    <div class="payment-details">
+        <h2>Detalles del Pago</h2>
+        <p><strong>ID del Pago:</strong> <span th:text="${paymentConfirmation.id}">PAY-12345</span></p>
+        <p><strong>Referencia de Orden:</strong> <span th:text="${paymentConfirmation.orderReference}">ORD-12345</span></p>
+        <p><strong>Método de Pago:</strong> <span th:text="${paymentConfirmation.paymentMethod}">Tarjeta de Crédito</span></p>
+        <p><strong>Fecha:</strong> <span th:text="${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy HH:mm')}">01/01/2025 12:00</span></p>
+    </div>
+    
+    <p>Tu pedido está siendo procesado y será enviado a la brevedad. Recibirás otro correo con los detalles del envío una vez que tu pedido esté en camino.</p>
+    
+    <p>Si tienes alguna pregunta sobre tu pago o pedido, por favor no dudes en contactarnos respondiendo a este correo o llamando a nuestro servicio al cliente.</p>
+    
+    <div class="footer">
+        <p>© 2025 Emperador. Todos los derechos reservados.</p>
+        <p>Este es un correo automático, por favor no responda a este mensaje.</p>
+        <p>Emperador E-Commerce - Av. Principal 123, Ciudad Emperador</p>
+    </div>
+</body>
+</html>
